@@ -1,0 +1,22 @@
+{
+  "name": "airlock",
+  "version": "1.3.0",
+  "description": "Share files with any device on your Wi-Fi from an Isolated Web App (Chrome Direct Sockets).",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node --test --test-force-exit \"test/*.test.mjs\""
+  },
+  "keywords": [],
+  "author": "",
+  "license": "UNLICENSED",
+  "type": "module",
+  "devDependencies": {
+    "@fontsource-variable/plus-jakarta-sans": "^5.3.0",
+    "@fontsource/instrument-serif": "^5.3.0",
+    "jsdom": "^31.0.1",
+    "qrcode-generator": "^2.0.4",
+    "wbn": "^0.0.10",
+    "wbn-sign": "^0.3.3"
+  },
+  "private": true
+}

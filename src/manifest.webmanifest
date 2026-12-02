@@ -1,0 +1,36 @@
+{
+  "name": "Airlock",
+  "short_name": "Airlock",
+  "description": "Files cross the room. Nothing leaves it. Share files with any device on your Wi-Fi, with no cloud and no upload.",
+  "id": "/",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#0f172a",
+  "theme_color": "#0f172a",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ],
+  "permissions_policy": {
+    "direct-sockets": [
+      "self"
+    ],
+    "direct-sockets-private": [
+      "self"
+    ],
+    "cross-origin-isolated": [
+      "self"
+    ]
+  }
+}

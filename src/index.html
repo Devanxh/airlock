@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Airlock</title>
+  <link rel="manifest" href="/.well-known/manifest.webmanifest">
+  <link rel="icon" href="/icon-192.png">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="glow" aria-hidden="true"></div>
+
+  <header class="bar">
+    <div class="brand">
+      <svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="7" fill="currentColor"/><path d="M12 16V7m0 0-3.2 3.2M12 7l3.2 3.2M7.5 17h9" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>Airlock</span>
+    </div>
+    <div id="live" class="live" data-state="off" role="status"><span class="dot"></span><span id="live-text">Offline</span></div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <p class="eyebrow">No cloud · No account · Just Wi-Fi</p>
+      <h1>Send files across the room, <em>not the internet.</em></h1>
+      <p class="lede">Pick files, scan a QR code, and your phone downloads straight from this computer. Photos can come back the same way.</p>
+    </section>
+
+    <div class="grid">
+      <div class="col">
+        <section id="drop" class="card drop" tabindex="0">
+          <svg class="drop-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4m0 0L8 8m4-4 4 4M5 15v3a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <p><strong>Drop files here</strong></p>
+          <p class="muted">or</p>
+          <button id="pick" class="btn" type="button">Choose files</button>
+          <input id="picker" type="file" multiple hidden>
+        </section>
+
+        <section class="card">
+          <h2>Files to share <span id="count" class="count"></span></h2>
+          <ul id="files" class="files"></ul>
+          <p id="empty" class="muted empty">Nothing here yet. Drop a few files above.</p>
+        </section>
+      </div>
+
+      <div class="col">
+        <section id="panel" class="card panel">
+          <div class="panel-head">
+            <h2>Sharing</h2>
+            <button id="toggle" class="btn primary go" type="button">Start sharing</button>
+          </div>
+
+          <div class="fields">
+            <label>Your IP
+              <span class="inline"><input id="ip" type="text" inputmode="decimal" placeholder="192.168.x.x"><button id="auto" class="btn small" type="button" title="Detect it again">Auto</button></span>
+            </label>
+            <label>Port <input id="port" type="number" min="1024" max="65535" value="8080"></label>
+            <label class="wide">Who can connect
+              <select id="access">
+                <option value="approve">Ask me to approve each device</option>
+                <option value="pin">Require a PIN</option>
+                <option value="open">Anyone with the link</option>
+              </select>
+            </label>
+            <label class="wide">Stop sharing after
+              <select id="autostop">
+                <option value="15">15 minutes</option>
+                <option value="60">1 hour</option>
+                <option value="240">4 hours</option>
+                <option value="1440">24 hours</option>
+                <option value="0">Never</option>
+              </select>
+            </label>
+          </div>
+
+          <div id="uploads-box" class="subcard">
+            <label class="switch"><input id="uploads" type="checkbox"><span class="track"><span class="thumb"></span></span><span>Let phones send files to this computer</span></label>
+            <div class="row tight">
+              <button id="folder" class="btn small" type="button">Choose folder…</button>
+              <span id="folder-name" class="muted"></span>
+            </div>
+            <p id="uploads-hint" class="muted hint"></p>
+          </div>
+
+          <p id="status" class="status" role="status">Stopped.</p>
+
+          <div id="share" class="share" hidden>
+            <div class="share-row">
+              <canvas id="qr" width="200" height="200" aria-label="QR code for the share link"></canvas>
+              <div class="share-info">
+                <p class="muted">On your phone (same Wi-Fi), scan this or open:</p>
+                <a id="url" class="url"></a>
+                <div class="row tight">
+                  <button id="copy" class="btn small" type="button">Copy link</button>
+                  <button id="extend" class="btn small" type="button">+15 min</button>
+                </div>
+                <div id="pin-box" class="pin-box" hidden>
+                  <span class="muted">PIN</span> <strong id="pin"></strong>
+                  <button id="new-pin" class="btn small" type="button">New PIN</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="devices-card" class="card" hidden>
+          <h2>Devices</h2>
+          <ul id="devices" class="devices"></ul>
+          <p id="devices-empty" class="muted empty">No device has connected yet.</p>
+        </section>
+      </div>
+    </div>
+
+    <section class="card">
+      <h2>Activity</h2>
+      <ul id="log" class="log"></ul>
+    </section>
+
+    <footer>Files go straight from this computer to your devices. Nothing is uploaded anywhere.</footer>
+  </main>
+
+  <script src="/qrcode.js"></script>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>
